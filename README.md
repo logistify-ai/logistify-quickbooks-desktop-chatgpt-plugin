@@ -1,8 +1,8 @@
 # Logistify QuickBooks Desktop: ChatGPT plugin for QuickBooks Desktop
 
-**Logistify QuickBooks Desktop is a plugin for ChatGPT, Claude, Microsoft 365 Copilot, Gemini, Perplexity, Claude Code and Codex. It lets the assistant read customers, stock, sales and purchase orders, vendors, invoices and payments in a QuickBooks Desktop company file connected to Logistify and, with your permission, create sales orders and send them to QuickBooks. OpenAI approved it for ChatGPT's plugin directory on November 10, 2026.**
+**Logistify QuickBooks Desktop is a plugin for ChatGPT, Claude, Microsoft 365 Copilot, Gemini, Perplexity, Claude Code and Codex. It lets the assistant read customers, stock, sales and purchase orders, vendors, invoices, payments and QuickBooks reports such as profit and loss and A/R aging in a QuickBooks Desktop company file connected to Logistify and, with your permission, create sales orders and send them to QuickBooks. OpenAI approved it for ChatGPT's plugin directory on November 10, 2026.**
 
-This repository holds documentation only: how to install and use the plugin. It's maintained by [Logistify AI](https://logistify.ai/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme). Last checked November 13, 2026.
+This repository holds documentation only: how to install and use the plugin. It's maintained by [Logistify AI](https://logistify.ai/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme). Last checked November 28, 2026.
 
 ![OpenAI's email approving the Logistify QuickBooks Desktop plugin](assets/openai-approval-email-quickbooks-desktop.webp)
 
@@ -12,7 +12,8 @@ This repository holds documentation only: how to install and use the plugin. It'
 - [Add it by its MCP server address](#add-it-by-its-mcp-server-address)
 - [What you need](#what-you-need)
 - [What it can read and change](#what-it-can-read-and-change)
-- [All 18 tools](#all-18-tools)
+- [All 28 tools](#all-28-tools)
+- [Reading QuickBooks reports](#reading-quickbooks-reports)
 - [Questions to try](#questions-to-try)
 - [Other assistants](#other-assistants)
 - [Data, disconnecting and limits](#data-disconnecting-and-limits)
@@ -60,7 +61,7 @@ OpenAI's help says custom MCP servers are for ChatGPT Business and Enterprise/Ed
 
 ## What it can read and change
 
-**It can read** customers, inventory items and stock, sales orders, vendors, purchase orders, invoices, payments received and deposit accounts in the company file, plus three of Logistify's own lists.
+**It can read** customers, inventory items and stock, sales orders, vendors, purchase orders, invoices, payments received and deposit accounts in the company file, QuickBooks' own reports, such as profit and loss, balance sheet, A/R aging and sales by customer, plus three of Logistify's own lists.
 
 **It can make four changes**, the same ones Logistify's own screens make, and only these:
 
@@ -73,9 +74,9 @@ Changes happen only when the connection has **Allow changes** ticked, and before
 
 It can't change any other record: no invoices, bills, items, customers, quotes, purchase orders or stock, and no edits or deletes.
 
-## All 18 tools
+## All 28 tools
 
-14 read and 4 make changes. The tool names are as ChatGPT and Claude show them.
+24 read and 4 make changes. The tool names are as ChatGPT and Claude show them.
 
 | Tool | Reads or changes | What it reads or changes |
 |---|---|---|
@@ -95,6 +96,16 @@ It can't change any other record: no invoices, bills, items, customers, quotes, 
 | List QuickBooks deposit accounts | Reads | The bank accounts and Undeposited Funds a payment can go to (names only) |
 | List customer payments with a suggested invoice match | Reads | Customer payments and the invoices Logistify suggests each one pays |
 | Approve a customer payment match | **Changes** | A suggested match, after which Logistify records the bank payment in QuickBooks |
+| Show a QuickBooks summary report | Reads | Summary reports such as profit and loss, balance sheet, trial balance, sales by customer or item, inventory valuation and stock status |
+| Show a QuickBooks detail report | Reads | Reports with one row per transaction, such as the general ledger, open invoices, unpaid bills and open purchase orders |
+| Show a QuickBooks aging report | Reads | A/R aging and A/P aging, summary or detail, and the collections report |
+| Show a QuickBooks budget report | Reads | Budget overview and budget against actual, for profit and loss or the balance sheet, for one fiscal year |
+| Show a QuickBooks job report | Reads | Job estimates against actuals, and job and item profitability |
+| Show a QuickBooks time report | Reads | Hours recorded by item, by job or by person (hours only, not pay) |
+| Show a custom QuickBooks transaction report | Reads | A transaction report with the columns and grouping you ask for |
+| Show a custom QuickBooks summary report | Reads | A summary grouped the way you ask, such as accounts by month |
+| Show a QuickBooks payroll detail report | Reads | Payroll transactions, payroll item detail and payroll by payee (company admins and finance managers only) |
+| Show a QuickBooks payroll summary report | Reads | Payroll summary, employee earnings and payroll liability balances (company admins and finance managers only) |
 | List QuickBooks company files | Reads | The company's QuickBooks files |
 | Show the connected Logistify account | Reads | The Logistify account and company the connection uses |
 
@@ -102,8 +113,18 @@ Good to know:
 
 - The three Logistify lists work even while QuickBooks is closed. Everything else is read live from the company file.
 - For a new sales order, the customer and products must already be in Logistify and linked to QuickBooks. They're matched by exact ID or code, never a guess. A line with no price anywhere is refused, and a retry doesn't create a second order.
-- Results come one page at a time: 25 records unless you ask for more, up to 150. A page isn't the full list or a company total.
+- Records come one page at a time: 25 unless you ask for more, up to 150. A page isn't the full list or a company total; for totals, ask for a report.
 - If QuickBooks doesn't answer, the assistant says so instead of showing older records.
+
+## Reading QuickBooks reports
+
+Since November 27, 2026, the plugin reads QuickBooks Desktop's own reports with ten read-only tools. A report comes whole in one reply with QuickBooks' own totals, so for a company-wide figure, such as sales by customer for the year or what's over 60 days past due, the assistant reads the report instead of adding up pages of invoices. Nothing has to be exported.
+
+- You can name the dates or a period such as last month, accrual or cash basis, and filters such as one customer, account, item or class. Without dates, QuickBooks uses the current fiscal year to date, and the assistant says which period a report covers.
+- A report too large for one reply is refused rather than cut short; the assistant asks for a shorter date range or a summary report.
+- Reports follow the same Logistify role rules as invoices and payments. Payroll reports show what people are paid, so only company admins and finance managers can read them.
+- Contact details, account numbers, and tax or social security numbers can't be asked for and are removed from every report.
+- The tools only read: they don't create, memorize or change reports in QuickBooks.
 
 ## Questions to try
 
@@ -115,6 +136,9 @@ Good to know:
 - Show customer payments with a suggested invoice match, and approve the match for Acme's payment.
 - Show our open purchase orders with Harbor Supply and the lines that haven't been received yet.
 - How many units of item 4410B do we have in stock?
+- Show last month's profit and loss compared with the same month last year.
+- Run the A/R aging summary and list the customers with anything over 60 days past due.
+- What were our sales by item for the third quarter, on a cash basis?
 
 (Customer and item names are examples.)
 
@@ -132,7 +156,7 @@ The plugin is listed in ChatGPT's plugin directory. In the other assistants it i
 
 ## Data, disconnecting and limits
 
-- What the assistant reads is sent to its maker (OpenAI, Anthropic, Microsoft, Google or Perplexity). Results leave out addresses, emails, phones, notes, custom fields, tax details and bank details, and card details are never included. Each connection covers one company.
+- What the assistant reads is sent to its maker (OpenAI, Anthropic, Microsoft, Google or Perplexity). Results leave out addresses, emails, phones, notes, custom fields, tax details and bank details, and card details are never included. Reports leave out contact details, account numbers, and tax or social security numbers. Each connection covers one company.
 - To disconnect, open the company in Logistify and press **Disconnect** under Settings, then ChatGPT and Claude, then Connected assistants, or remove the plugin in ChatGPT's settings. Removal takes effect on the next request.
 - What Logistify keeps, and for how long, is in the [privacy policy](https://logistify.ai/privacy/). See also the [terms](https://logistify.ai/terms/) and [support](https://logistify.ai/support/).
 
@@ -141,6 +165,8 @@ The plugin is listed in ChatGPT's plugin directory. In the other assistants it i
 **Is there a ChatGPT plugin for QuickBooks Desktop?** Yes. Logistify QuickBooks Desktop is in ChatGPT's plugin directory: open Plugins in the side menu, search for QuickBooks Desktop and select Install plugin.
 
 **Doesn't Intuit's own QuickBooks app in ChatGPT work with QuickBooks Desktop?** Intuit's QuickBooks apps in ChatGPT and Claude sign in to an account in Intuit's cloud: QuickBooks Online, and for Claude also Intuit Enterprise Suite. A Desktop company file lives on your own Windows computer or server, so those apps have nothing to read. This plugin connects through Logistify instead.
+
+**Can ChatGPT run QuickBooks Desktop reports?** Yes. Ask for a report such as profit and loss, balance sheet, A/R aging or sales by customer, and ChatGPT reads it live from the company file, with no export. Payroll reports are open only to company admins and finance managers.
 
 **Can it create a sales order in QuickBooks Desktop?** Yes, with Allow changes ticked and your yes. The assistant reads the whole order back first, then Logistify creates it and sends it to QuickBooks.
 
