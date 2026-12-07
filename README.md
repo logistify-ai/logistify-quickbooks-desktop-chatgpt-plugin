@@ -2,7 +2,7 @@
 
 **Logistify QuickBooks Desktop is a plugin for ChatGPT, Claude, Microsoft 365 Copilot, Gemini, Perplexity, Claude Code and Codex. It lets the assistant read customers, stock, sales and purchase orders, vendors, invoices, payments and QuickBooks reports such as profit and loss and A/R aging in a QuickBooks Desktop company file connected to Logistify and, with your permission, create sales orders and send them to QuickBooks. OpenAI approved it for ChatGPT's plugin directory on November 10, 2026.**
 
-This repository holds documentation only: how to install and use the plugin. It's maintained by [Logistify AI](https://logistify.ai/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme). Last checked November 28, 2026.
+This repository holds documentation only: how to install and use the plugin. It's maintained by [Logistify AI](https://logistify.ai/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme). Last checked December 7, 2026.
 
 ![OpenAI's email approving the Logistify QuickBooks Desktop plugin](assets/openai-approval-email-quickbooks-desktop.webp)
 
@@ -147,7 +147,7 @@ Since November 27, 2026, the plugin reads QuickBooks Desktop's own reports with 
 The same plugin works in ChatGPT, Claude, Microsoft 365 Copilot (a package Logistify sends and your Microsoft 365 admin deploys), Gemini (the consumer Gemini app) and Perplexity, plus Claude Code and Codex. Each adds it differently. Setup pages:
 
 - [ChatGPT](https://logistify.ai/plugins/quickbooks-desktop/chatgpt/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
-- [Claude](https://logistify.ai/plugins/quickbooks-desktop/claude/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
+- [Claude](https://logistify.ai/plugins/quickbooks-desktop/claude/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme), and its [GitHub docs](https://github.com/logistify-ai/logistify-quickbooks-desktop-claude-connector)
 - [Microsoft 365 Copilot](https://logistify.ai/plugins/quickbooks-desktop/microsoft-copilot/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
 - [Gemini](https://logistify.ai/plugins/quickbooks-desktop/gemini/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
 - [Perplexity](https://logistify.ai/plugins/quickbooks-desktop/perplexity/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
@@ -170,12 +170,13 @@ The plugin is listed in ChatGPT's plugin directory. In the other assistants it i
 
 **Can it create a sales order in QuickBooks Desktop?** Yes, with Allow changes ticked and your yes. The assistant reads the whole order back first, then Logistify creates it and sends it to QuickBooks.
 
-**Does it work with Claude?** Yes, as a custom connector. See the [Claude setup page](https://logistify.ai/plugins/quickbooks-desktop/claude/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme).
+**Does it work with Claude?** Yes, as a custom connector. See the [Claude setup page](https://logistify.ai/plugins/quickbooks-desktop/claude/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme) or the [Claude connector docs on GitHub](https://github.com/logistify-ai/logistify-quickbooks-desktop-claude-connector).
 
 ## Related
 
 - [Logistify for QuickBooks Desktop plugin page](https://logistify.ai/plugins/quickbooks-desktop/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
 - [Is there a QuickBooks Desktop MCP server?](https://logistify.ai/guides/quickbooks-desktop/quickbooks-desktop-mcp-server/?utm_source=github&utm_medium=offsite&utm_campaign=qbd-plugin-readme)
+- [Logistify for QuickBooks Desktop (Claude connector for QuickBooks Desktop)](https://github.com/logistify-ai/logistify-quickbooks-desktop-claude-connector)
 - [Logistify for Unleashed (ChatGPT plugin for Unleashed)](https://github.com/logistify-ai/logistify-unleashed-chatgpt-plugin)
 
 ---
